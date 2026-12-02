@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114382488', 'ym');
+
+    ym(114382488, 'init', {ssr:true, clickmap:true, params: {__ym: {isFromApi: 'yesIsFromApi'}}, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114382488" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run an OpenSMM MCP node with one npx command | OpenSMM</title>
+<meta name="description" content="Start an OpenSMM gateway node with one npx command: REST /v0 and MCP /mcp on one port, no clone and no keys. Check /health, /v0/services and MCP initialize.">
+<meta property="og:title" content="Run an OpenSMM MCP node with one npx command">
+<meta property="og:description" content="Start an OpenSMM gateway node with one npx command: REST /v0 and MCP /mcp on one port, no clone and no keys.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opensmm.dev/smm-node-npx/">
+<meta property="og:image" content="https://opensmm.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenSMM — ordering SMM services for AI agents over MCP/REST">
+<link rel="canonical" href="https://opensmm.dev/smm-node-npx/">
+<link rel="alternate" hreflang="en" href="https://opensmm.dev/smm-node-npx/">
+<link rel="alternate" hreflang="x-default" href="https://opensmm.dev/smm-node-npx/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230052FF'/%3E%3Crect x='7' y='17' width='4' height='8' rx='1' fill='%23fff'/%3E%3Crect x='14' y='12' width='4' height='13' rx='1' fill='%23fff'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to run an OpenSMM MCP node with one npx command",
+  "description": "Start an OpenSMM gateway node from GitHub with npx, then check /health, /v0/services and an MCP initialize request on the same port.",
+  "totalTime": "PT2M",
+  "tool": [
+    { "@type": "HowToTool", "name": "Git" },
+    { "@type": "HowToTool", "name": "Node.js (>= 22.18)" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="/">OpenSMM <span class="version">v0.1</span></a>
+    <nav class="nav-links">
+      <a href="/catalog/">Catalog</a>
+      <a href="/node/">Run a node</a>
+      <a href="/check/">Node Check</a>
+      <a href="/panels/">For panels</a>
+      <a href="/#how">How it works</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#settlement">Settlement</a>
+      <a href="/#trust">Trust</a>
+      <a href="/#supply">Supply</a>
+      <a href="https://github.com/opensmm-protocol/mcp-server">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="section catalog-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep">/</span>
+      <span>One-command node</span>
+    </nav>
+    <h1>Run an OpenSMM MCP node with one npx command</h1>
+    <p class="section-lede">
+      No clone and no API keys: <code>npx</code> fetches the source from GitHub, builds it and starts the gateway. One process serves REST <code>/v0</code> and MCP <code>/mcp</code> on one port, on the built-in mock catalog.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>1. Start the node</h2>
+    <p class="section-lede">
+      You need <code>git</code> and Node.js ≥ 22.18. npm installs the code straight from the repository.
+    </p>
+    <div class="code-block">
+      <div class="code-head"><span>bash</span></div>
+<pre>npx -y github:opensmm-protocol/mcp-server#develop gateway --port 8080</pre>
+    </div>
+    <p class="section-note">
+      The node prints <code>gateway listening on http://localhost:8080 (REST /v0, MCP /mcp; provider: mock, mock catalog — not real supply)</code> on stderr. Port taken? Pass another one: <code>--port 8081</code>. <code>#develop</code> is the development branch; <code>main</code> gets this install route with the next release. Startup failures: <a href="/smm-node-troubleshooting/">node startup failures</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>2. Check all three endpoints</h2>
+    <p class="section-lede">
+      From another terminal, in the same order as the node census: process liveness, the catalog, then MCP <code>initialize</code>.
+    </p>
+    <div class="code-block">
+      <div class="code-head"><span>bash</span></div>
+<pre>curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/health
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/v0/services
+curl -s -o /dev/null -w '%{http_code}\n' -X POST http://127.0.0.1:8080/mcp \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"curl","version":"0"}}}'</pre>
+    </div>
+    <p class="section-note">
+      Three times <code>200</code> means the node is up and answering both transports. The same probes with a verdict: <code>npm run verify:node -- http://127.0.0.1:8080</code> prints PASS/FAIL — see <a href="/smm-node-registry/">the node registry</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>3. What the node serves</h2>
+    <p class="section-lede">
+      The catalog is a mock: every service carries <code>"synthetic": true</code>, so nothing here is real supply and no order executes.
+    </p>
+    <ul class="deal-list">
+      <li><code>GET /v0/services</code> — the mock catalog; it stays empty of live services until a real provider is connected.</li>
+      <li><code>GET /v0/providers</code> — the registered nodes and their gateway-measured metrics.</li>
+      <li><code>POST /mcp</code> — the same commands as MCP tools: search, quote, order, status.</li>
+      <li><code>GET /health</code> — process liveness only.</li>
+    </ul>
+    <p class="section-note">
+      A walkthrough on this catalog: <a href="/smm-agent-quickstart/">order an SMM service from an agent in 5 minutes</a>. To connect your own AI client, start from <a href="/smm-order-claude-desktop/">Claude Desktop</a> or <a href="/smm-order-cursor/">Cursor</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Other ways to get the node</h2>
+    <ul class="deal-list">
+      <li><a href="/smm-mcpb-install/">Official MCP Registry</a> — the <code>.mcpb</code> bundle <code>io.github.opensmm-protocol/mcp-server</code> 0.1.8, stdio, for Claude Desktop and other MCP clients.</li>
+      <li><a href="/smm-node-deploy-guide/">From a checkout or Docker Compose</a> — the full deployment guide with TLS and a persistent state file.</li>
+      <li><a href="/node/codespaces/">GitHub Codespaces</a> — a public URL without your own server.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Honest limits</h2>
+    <ol class="deal-list">
+      <li>The one-command install serves the mock catalog (<code>synthetic: true</code>), not real supply.</li>
+      <li>The install route points at <code>#develop</code>: <code>main</code> gets it with the next release. There is no npm package yet.</li>
+      <li>The node has no TLS and no authentication of its own: expose it only behind a proxy, as in the <a href="/smm-node-deploy-guide/">deployment guide</a>.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Next step: check your node online</h2>
+    <p class="section-lede">
+      After the proxy, enter the public <code>https</code> address on the check page: it probes <code>/health</code>, <code>server.json</code>, <code>/v0/services</code> and MCP <code>initialize</code> from your browser.
+    </p>
+    <div style="margin-top: 28px;">
+      <a class="btn" href="/check/" data-node-cta="node_cta_click">Check node</a>
+    </div>
+    <p class="section-note">
+      To be counted in the weekly census, report the address — <a href="/smm-node-registry/">how the protocol counts nodes</a>.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <span>OpenSMM Protocol — open-source software under the MIT license</span>
+    <nav class="footer-links">
+      <a href="https://github.com/opensmm-protocol/mcp-server">GitHub</a>
+      <a href="https://github.com/opensmm-protocol/mcp-server/tree/main/spec/v0">Spec v0</a>
+      <a href="/node/">Run a node</a>
+      <a href="/panels/">For panels</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/mcp.json">mcp.json</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>
