@@ -127,6 +127,8 @@ setup: https://github.com/opensmm-protocol/mcp-server/blob/main/docs/DEPLOY.md
 - Order an SMM service from an agent in 5 minutes: quickstart on a mock node: https://opensmm.dev/smm-agent-quickstart/ — order an SMM service from an agent in 5 minutes on a local mock node; Claude Desktop, Cursor, LangChain, n8n.
 - OpenSMM node launch checklist: from git clone to a node report: https://opensmm.dev/smm-node-launch-checklist/ — node launch checklist: Node.js ≥ 22.18, start, verify:node, public URL, payout address, node report.
 - OpenSMM node registry: node census and MCP Registry status: https://opensmm.dev/smm-node-registry/ — how the protocol counts nodes: two checks, verify:node, node reporting; MCP Registry status.
+- Run an OpenSMM MCP node with one npx command: https://opensmm.dev/smm-node-npx/ — one npx command starts REST /v0 and MCP /mcp on one port with no clone and no keys; check /health, /v0/services and MCP initialize.
+- Install OpenSMM from the official MCP Registry (.mcpb): https://opensmm.dev/smm-mcpb-install/ — the .mcpb bundle io.github.opensmm-protocol/mcp-server 0.1.8 over stdio for Claude Desktop and other MCP clients, Node.js ≥ 22.18, mock catalog.
 - Order an SMM service from n8n: import a workflow on a mock node: https://opensmm.dev/smm-order-n8n/ — import the workflow on a mock node: catalog, quote, order, replay.
 - OpenSMM vs a direct SMM panel API: how ordering differs: https://opensmm.dev/opensmm-vs-direct-smm-api/ — quote, clientReference idempotency, two statuses; when the direct API is enough.
 - OpenSMM protocol FAQ: ordering SMM services by AI agents: https://opensmm.dev/opensmm-protocol-faq/ — MCP vs REST, quote, HTTP 402, x402 payment, what counts as a node.

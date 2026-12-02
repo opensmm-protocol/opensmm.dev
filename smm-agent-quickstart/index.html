@@ -179,6 +179,19 @@ done:      LangChain-style agent OK</pre>
 
 <section class="section">
   <div class="wrap">
+    <h2>Faster starts: no clone</h2>
+    <p class="section-lede">
+      Two shortcuts replace the checkout in step 1.
+    </p>
+    <ul class="deal-list">
+      <li><a href="/smm-node-npx/">One npx command</a> — <code>npx -y github:opensmm-protocol/mcp-server#develop gateway --port 8080</code> on Node.js ≥ 22.18, with git and no keys; the same mock catalog on the same port.</li>
+      <li><a href="/smm-mcpb-install/">Official MCP Registry (.mcpb)</a> — install <code>io.github.opensmm-protocol/mcp-server</code> 0.1.8 as an <code>.mcpb</code> bundle over <code>stdio</code>, for Claude Desktop and other MCP clients.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
     <h2>Next: your own node</h2>
     <p class="section-lede">
       The example runs on a local node. To be counted in the census, run a node and report its address.

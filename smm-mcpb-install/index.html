@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114382488', 'ym');
+
+    ym(114382488, 'init', {ssr:true, clickmap:true, params: {__ym: {isFromApi: 'yesIsFromApi'}}, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114382488" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install OpenSMM from the official MCP Registry (.mcpb)</title>
+<meta name="description" content="Install OpenSMM 0.1.8 from the official MCP Registry: an .mcpb bundle over stdio for Claude Desktop and other MCP clients, Node.js >= 22.18, mock catalog.">
+<meta property="og:title" content="Install OpenSMM from the official MCP Registry (.mcpb)">
+<meta property="og:description" content="Install OpenSMM 0.1.8 from the official MCP Registry: an .mcpb bundle over stdio for Claude Desktop and other MCP clients.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://opensmm.dev/smm-mcpb-install/">
+<meta property="og:image" content="https://opensmm.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenSMM — ordering SMM services for AI agents over MCP/REST">
+<link rel="canonical" href="https://opensmm.dev/smm-mcpb-install/">
+<link rel="alternate" hreflang="en" href="https://opensmm.dev/smm-mcpb-install/">
+<link rel="alternate" hreflang="x-default" href="https://opensmm.dev/smm-mcpb-install/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230052FF'/%3E%3Crect x='7' y='17' width='4' height='8' rx='1' fill='%23fff'/%3E%3Crect x='14' y='12' width='4' height='13' rx='1' fill='%23fff'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="/">OpenSMM <span class="version">v0.1</span></a>
+    <nav class="nav-links">
+      <a href="/catalog/">Catalog</a>
+      <a href="/node/">Run a node</a>
+      <a href="/panels/">For panels</a>
+      <a href="/#how">How it works</a>
+      <a href="/#tools">Tools</a>
+      <a href="/#settlement">Settlement</a>
+      <a href="/#trust">Trust</a>
+      <a href="/#supply">Supply</a>
+      <a href="https://github.com/opensmm-protocol/mcp-server">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="section catalog-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="crumb-sep">/</span>
+      <span>MCP Registry install</span>
+    </nav>
+    <h1>Install OpenSMM from the official MCP Registry</h1>
+    <p class="section-lede">
+      The registry lists <code>io.github.opensmm-protocol/mcp-server</code> version <code>0.1.8</code>, status <code>active</code>, as an <code>.mcpb</code> bundle over <code>stdio</code>. No clone, no keys, no account: the bundle runs on the mock catalog.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>What the registry entry is</h2>
+    <ul class="deal-list">
+      <li>name — <code>io.github.opensmm-protocol/mcp-server</code>, status <code>active</code>, latest version <code>0.1.8</code>;</li>
+      <li>package — <code>mcpb</code>, an MCP Bundle published as a GitHub Release asset;</li>
+      <li>transport — <code>stdio</code>: the client starts the server as a process, no port and no HTTP;</li>
+      <li>requires Node.js ≥ 22.18; no API key and no external service.</li>
+    </ul>
+    <p class="section-note">
+      The live record, field by field: <code>GET https://registry.modelcontextprotocol.io/v0/servers?search=opensmm</code>. What the entry means for the node census: <a href="/smm-node-registry/">the node registry</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>1. Download the bundle</h2>
+    <p class="section-lede">
+      Version 0.1.8 is attached to the GitHub Release:
+    </p>
+    <div class="code-block">
+      <div class="code-head"><span>bash</span></div>
+<pre>curl -fLO https://github.com/opensmm-protocol/mcp-server/releases/download/v0.1.8/opensmm-mcp-server-0.1.8.mcpb</pre>
+    </div>
+    <p class="section-note">
+      The registry stores the SHA-256 of the file in <code>packages[0].fileSha256</code>. To compare it before installing, read the hash from the API and check the downloaded file with <code>sha256sum</code>; do not use a file that fails the check.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>2. Install it in your MCP client</h2>
+    <p class="section-lede">
+      Open the downloaded file in a client that installs <code>.mcpb</code> bundles, such as Claude Desktop. No configuration file and no command line are needed.
+    </p>
+    <p class="section-lede">
+      For any other stdio client, the bundle is a zip archive: unpack it and point the client at the server entry point.
+    </p>
+    <div class="code-block">
+      <div class="code-head"><span>json</span></div>
+<pre>{
+  "mcpServers": {
+    "opensmm": {
+      "command": "node",
+      "args": ["/path/to/unpacked/bin/opensmm.mjs", "mcp"]
+    }
+  }
+}</pre>
+    </div>
+    <p class="section-note">
+      The client steps for the two most common apps: <a href="/smm-order-claude-desktop/">Claude Desktop</a> and <a href="/smm-order-cursor/">Cursor</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>3. Check that the server answers</h2>
+    <p class="section-lede">
+      Ask the client to list the tools: the bundle exposes the same commands as the gateway, including <code>search_services</code>, <code>get_quote</code> and <code>create_order</code>.
+    </p>
+    <p class="section-lede">
+      Call <code>search_services</code> once. Every service in the answer carries <code>"synthetic": true</code> — that is the mock catalog, not sellable supply.
+    </p>
+    <p class="section-note">
+      A full walkthrough of the scenario, catalog to order replay: <a href="/smm-agent-quickstart/">order an SMM service from an agent in 5 minutes</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Honest limits</h2>
+    <ol class="deal-list">
+      <li>The bundle serves the mock catalog (<code>synthetic: true</code>): no real services, prices or orders, and a created order stays <code>REQUIRES_PAYMENT</code>.</li>
+      <li>The registry entry has no npm package, no public container image and no <code>remotes</code>: the only package is the <code>.mcpb</code> bundle.</li>
+      <li>The bundle is a stdio server, not a node on a public URL — it never enters the node census.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Next: a node on one port</h2>
+    <p class="section-lede">
+      The bundle is the server inside an MCP client. For REST <code>/v0</code> and MCP <code>/mcp</code> on one port, start a gateway node instead.
+    </p>
+    <div style="margin-top: 28px;">
+      <a class="btn" href="/smm-node-npx/">Run a node with one npx command</a>
+    </div>
+    <p class="section-note">
+      Other install routes: <a href="/smm-node-deploy-guide/">from a checkout or Docker Compose</a>, and <a href="/node/">the full Run a node guide</a>.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <span>OpenSMM Protocol — open-source software under the MIT license</span>
+    <nav class="footer-links">
+      <a href="https://github.com/opensmm-protocol/mcp-server">GitHub</a>
+      <a href="https://github.com/opensmm-protocol/mcp-server/tree/main/spec/v0">Spec v0</a>
+      <a href="/node/">Run a node</a>
+      <a href="/panels/">For panels</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/mcp.json">mcp.json</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/script.js" defer></script>
+</body>
+</html>

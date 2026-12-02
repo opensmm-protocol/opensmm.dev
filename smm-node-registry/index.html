@@ -170,13 +170,13 @@ npm run verify:node -- https://…trycloudflare.com        # check the public ad
   <div class="wrap">
     <h2>Status in the official MCP Registry</h2>
     <p class="section-lede">
-      OpenSMM is not listed in the official MCP Registry, and that is the expected result: <code>GET https://registry.modelcontextprotocol.io/v0/servers?search=opensmm</code> answers <code>{"servers":[],"metadata":{"count":0}}</code>.
+      OpenSMM is listed in the official MCP Registry as <code>io.github.opensmm-protocol/mcp-server</code>, version <code>0.1.8</code>, status <code>active</code>: <code>GET https://registry.modelcontextprotocol.io/v0/servers?search=opensmm</code> returns that one entry.
     </p>
     <p class="section-lede">
-      Schema <code>2025-12-11</code> accepts a server only with a published package (<code>packages[]</code> carrying <code>registryType</code> and <code>identifier</code>) or with <code>remotes</code> pointing at a public hosted endpoint. OpenSMM has neither: no package is published, the container image stays private, and there is no public hosted MCP endpoint. Inventing <code>packages</code> or <code>remotes</code> is not allowed.
+      Schema <code>2025-12-11</code> accepts a server only with a published package (<code>packages[]</code> carrying <code>registryType</code> and <code>identifier</code>) or with <code>remotes</code> pointing at a public hosted endpoint. The entry carries one package: an <code>.mcpb</code> MCP Bundle published as a GitHub Release asset and served over <code>stdio</code>. There is no npm package, no public container image and no <code>remotes</code>.
     </p>
     <p class="section-note">
-      A published package or a public hosted MCP endpoint would change this. Until then the node is installed from source — <a href="https://github.com/opensmm-protocol/mcp-server#run-a-node-from-source-in-5-minutes">“Run a node from source in 5 minutes”</a> in the README.
+      Install the bundle: <a href="/smm-mcpb-install/">OpenSMM from the official MCP Registry</a>. No install at all: <a href="/smm-node-npx/">run a node with one npx command</a>. The node definition and the census still apply to a public URL — a stdio bundle is not a node.
     </p>
   </div>
 </section>
@@ -185,7 +185,7 @@ npm run verify:node -- https://…trycloudflare.com        # check the public ad
   <div class="wrap">
     <h2>Honest limits</h2>
     <ol class="deal-list">
-      <li>No MCP Registry entry yet: without a published package or a public hosted endpoint the registry does not accept a server, and inventing <code>packages</code> or <code>remotes</code> is not allowed.</li>
+      <li>The registry entry is an <code>.mcpb</code> bundle only: no npm package, no public container image and no <code>remotes</code>.</li>
       <li>A local node serves a mock catalog (<code>synthetic: true</code>), not real supply.</li>
       <li>The census counts only publicly reachable URLs: a localhost node is checked locally but never enters the census.</li>
     </ol>
