@@ -156,10 +156,10 @@ h1 {
 .cmd-chip code {
   font-size: 12.5px;
   color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 38ch;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  max-width: 100%;
   min-width: 0;
   flex: 1 1 auto;
 }
@@ -640,9 +640,8 @@ h2 {
   .cmd-chip code {
     min-width: 0;
     flex: 1 1 auto;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
   .formula,
   .code-block,
@@ -757,6 +756,7 @@ h2 {
   border: 1px solid var(--rule);
   padding: 2px 6px;
   border-radius: 4px;
+  overflow-wrap: anywhere;
 }
 
 .badge-accent {
@@ -834,5 +834,18 @@ h2 {
     font-size: 16px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--ink);
+  }
+  .comparison-table td[data-label="Launch command"] {
+    display: block;
+  }
+  .comparison-table td[data-label="Launch command"]::before {
+    display: block;
+    margin: 0 0 6px;
+  }
+  .comparison-table td[data-label="Launch command"] code {
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: pre-wrap;
   }
 }
