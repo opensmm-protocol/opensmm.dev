@@ -367,6 +367,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://opensmm.dev/smm-node-registry/"/>
   </url>
   <url>
+    <loc>https://opensmm.dev/smm-node-npx/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opensmm.dev/smm-node-npx/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opensmm.dev/smm-node-npx/"/>
+  </url>
+  <url>
+    <loc>https://opensmm.dev/smm-mcpb-install/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opensmm.dev/smm-mcpb-install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opensmm.dev/smm-mcpb-install/"/>
+  </url>
+  <url>
     <loc>https://opensmm.dev/smm-order-n8n/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>

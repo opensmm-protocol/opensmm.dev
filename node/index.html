@@ -88,7 +88,7 @@
   <div class="wrap">
     <h2>Choose your launch method</h2>
     <p class="section-lede">
-      Compare options to launch an OpenSMM gateway node: cloud browser instance, single-command container, or native checkout from source.
+      Compare five ways to launch an OpenSMM gateway node: one <code>npx</code> command, an <code>.mcpb</code> bundle from the official MCP Registry, a cloud browser instance, a single-command container, or a native checkout from source.
     </p>
 
     <div class="comparison-wrap table-scroll">
@@ -106,11 +106,35 @@
         <tbody>
           <tr class="comparison-row comparison-featured">
             <td data-label="Method">
-              <strong>GitHub Codespaces</strong>
+              <strong>One-command npx</strong>
               <span class="badge badge-accent">Fastest</span>
             </td>
-            <td data-label="Time"><span class="badge badge-ok">5 min</span></td>
-            <td data-label="Cost"><span class="badge">0 ₽ (Free)</span></td>
+            <td data-label="Time"><span class="badge badge-ok">1 min</span></td>
+            <td data-label="Cost"><span class="badge">Free</span></td>
+            <td data-label="Environment">Node.js &ge; 22.18</td>
+            <td data-label="Launch command"><code>npx -y github:opensmm-protocol/mcp-server#develop gateway --port 8080</code></td>
+            <td data-label="Action">
+              <a class="btn btn-sm" href="/smm-node-npx/" data-node-cta="node_cta_click">Run with npx</a>
+            </td>
+          </tr>
+          <tr class="comparison-row">
+            <td data-label="Method">
+              <strong>MCP Registry (.mcpb)</strong>
+            </td>
+            <td data-label="Time"><span class="badge">1 min</span></td>
+            <td data-label="Cost"><span class="badge">Free</span></td>
+            <td data-label="Environment">Claude Desktop / MCP client</td>
+            <td data-label="Launch command"><code>io.github.opensmm-protocol/mcp-server (v0.1.8 .mcpb)</code></td>
+            <td data-label="Action">
+              <a href="/smm-node-registry/" class="action-link">Install .mcpb</a>
+            </td>
+          </tr>
+          <tr class="comparison-row">
+            <td data-label="Method">
+              <strong>GitHub Codespaces</strong>
+            </td>
+            <td data-label="Time"><span class="badge">5 min</span></td>
+            <td data-label="Cost"><span class="badge">Free</span></td>
             <td data-label="Environment">In-browser</td>
             <td data-label="Launch command">Open repo &rarr; Forward 8080 Public</td>
             <td data-label="Action">
@@ -122,7 +146,7 @@
               <strong>Docker Compose</strong>
             </td>
             <td data-label="Time"><span class="badge">2 min</span></td>
-            <td data-label="Cost"><span class="badge">0 ₽</span></td>
+            <td data-label="Cost"><span class="badge">Free</span></td>
             <td data-label="Environment">Local Docker</td>
             <td data-label="Launch command"><code>docker compose up</code> (one command)</td>
             <td data-label="Action">
@@ -134,7 +158,7 @@
               <strong>From source</strong>
             </td>
             <td data-label="Time"><span class="badge">5 min</span></td>
-            <td data-label="Cost"><span class="badge">0 ₽</span></td>
+            <td data-label="Cost"><span class="badge">Free</span></td>
             <td data-label="Environment">Node.js &ge; 22.18</td>
             <td data-label="Launch command"><code>npm ci &amp;&amp; npm run gateway</code></td>
             <td data-label="Action">
