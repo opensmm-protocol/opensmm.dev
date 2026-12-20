@@ -173,7 +173,7 @@ npm run verify:node -- https://…trycloudflare.com        # check the public ad
       OpenSMM is not listed in the official MCP Registry, and that is the expected result: <code>GET https://registry.modelcontextprotocol.io/v0/servers?search=opensmm</code> answers <code>{"servers":[],"metadata":{"count":0}}</code>.
     </p>
     <p class="section-lede">
-      Schema <code>2025-12-11</code> accepts a server only with a published package (<code>packages[]</code> carrying <code>registryType</code> and <code>identifier</code>) or with <code>remotes</code> pointing at a public hosted endpoint. OpenSMM now runs a public test sandbox at <code>https://opensmm.213-165-61-52.sslip.io/mcp</code> (mock catalog, no real orders), listed as <code>remotes</code> in <code>server.json</code> 0.1.9; no package is published and the container image stays private. Inventing <code>packages</code> or <code>remotes</code> is not allowed.
+      Schema <code>2025-12-11</code> accepts a server only with a published package (<code>packages[]</code> carrying <code>registryType</code> and <code>identifier</code>) or with <code>remotes</code> pointing at a public hosted endpoint. No package is published and the container image stays private. Inventing <code>packages</code> or <code>remotes</code> is not allowed.
     </p>
     <p class="section-note">
       The registry entry for 0.1.9 would change this. Until then the node is installed from source — <a href="https://github.com/opensmm-protocol/mcp-server#run-a-node-from-source-in-5-minutes">“Run a node from source in 5 minutes”</a> in the README.
